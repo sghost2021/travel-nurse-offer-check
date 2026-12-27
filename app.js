@@ -87,6 +87,7 @@ const render = () => {
     row('', 'Taxes', money(-L.tax)),
     row('tot', 'You keep', money(L.net))));
 
+  $('printInfo').textContent = `${o.name}: ${money(o.gross)} a week, ${o.hours} hours a week, ${o.weeks} weeks. Checked ${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })}.`;
   renderSaved(L);
   write(DRAFT, { offer: { ...values(FIELDS), taxhome: o.taxhome }, local: values(LOCAL) });
 };
@@ -108,7 +109,13 @@ $('f').addEventListener('submit', e => {
   $('save').textContent = !ok ? "Couldn't save in this browser" : at >= 0 ? 'Updated' : 'Saved';
   clearTimeout(timer);
   timer = setTimeout(() => { $('save').textContent = 'Save this offer'; }, 1800);
+  if (o.gross > 0 && $('printBox').showModal) {
+    $('printTitle').textContent = ok ? 'Offer saved' : 'Your result is ready';
+    if (!$('printBox').open) $('printBox').showModal();
+  }
 });
+$('printNo').addEventListener('click', () => $('printBox').close());
+$('printYes').addEventListener('click', () => { $('printBox').close(); window.print(); });
 $('ex1').addEventListener('click', () => fill({ name: 'Arkansas LVN', gross: 1500, hours: 36, weeks: 13, taxrate: 26, state: 3, housing: 1100, food: 75, trip: 200, taxhome: true }));
 $('ex2').addEventListener('click', () => fill({ name: 'California LVN', gross: 2800, hours: 36, weeks: 13, taxrate: 28, state: 5, housing: 2200, food: 100, trip: 600, taxhome: true }));
 

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="band">
@@ -64,6 +64,7 @@
         </div>
       </form>
 
+      <p class="print-only print-info" id="printInfo"></p>
       <section class="result" aria-label="Result">
         <div class="verdict" id="verdict" role="status"></div>
         <div class="big" id="diff"></div>
@@ -92,6 +93,7 @@
       <p class="ad-sum">On a 13-week contract, that's $26,000 to $39,000 before taxes.</p>
       <a class="ad-cta" href="https://invite.trustedhealth.com/mvAx8Ks" target="_blank" rel="sponsored noopener">See my travel job matches</a>
       <p class="ad-free">Free to join. Opens in a new window.</p>
+      <p class="print-only ad-url">invite.trustedhealth.com/mvAx8Ks</p>
     </div>
     <p class="ad-fine">*Typical range, not a guarantee. Travel pay depends on your area, location, license, specialty and experience. This ad uses my affiliate link.</p>
   </div>
@@ -111,7 +113,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band no-print">
   <div class="wrap">
     <h2>Ask the recruiter before you sign</h2>
     <ul class="ask">
@@ -126,11 +128,25 @@
   </div>
 </section>
 
+<div class="print-only print-brand">
+  <p class="brand">nursesergio.com</p>
+  <p>Estimates only, for a single filer, using 2026 federal tax brackets. Not tax advice.</p>
+</div>
+
+<dialog id="printBox" aria-labelledby="printTitle">
+  <h2 id="printTitle">Offer saved</h2>
+  <p>Want a copy to keep or compare? Print your result, or choose "Save as PDF" in the print window.</p>
+  <div class="row">
+    <button type="button" class="main" id="printYes">Print my result</button>
+    <button type="button" id="printNo">Not now</button>
+  </div>
+</dialog>
+
 <footer class="band alt">
   <p>© 2026 <a href="https://payhip.com/nursesergio" target="_blank" rel="noopener">NurseSergio, LLC</a>. All rights reserved.</p>
   <p>Built by <a href="https://sgmultimediagroup.com" target="_blank" rel="noopener">SG Multimedia Group</a></p>
 </footer>
 <script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

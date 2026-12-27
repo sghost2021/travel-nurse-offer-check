@@ -79,3 +79,32 @@ footer a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .ad-cta:focus-visible{outline:3px solid #c81e54;outline-offset:3px}
 .ad-free{font-size:14px;margin:0}
 .ad-fine{font-size:13px;color:#44586f;grid-column:1/-1;max-width:none;margin:0}
+.print-only{display:none}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(4 14 26/.7)}
+dialog .row{margin-top:18px}
+@media print{
+@page{margin:12mm}
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--deep:#fff;--line:#c5d0dc;--ink:#0a2540;--mute:#44586f;--sky:#0b6aa8;--pink:#c81e54}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{display:flex;flex-direction:column;font-size:13px;line-height:1.4}
+form,.lede,.no-print,.two>div:last-child,footer,dialog,.ad-cta,.ad-free{display:none!important}
+.print-only{display:block}
+.band,.ad-band{padding:0;margin:0 0 12px}
+h1{font-size:28px;font-weight:600}
+h2{font-size:16px;margin-bottom:4px}
+.calc,.two{display:block;margin:0}
+.print-info{font-size:13px;margin-bottom:8px;max-width:none}
+.result{position:static;padding:10px 14px;border-radius:12px;break-inside:avoid}
+.verdict{font-size:15px}.big{font-size:30px;font-weight:600}.sub{margin-bottom:8px}
+.bars{gap:6px;margin:8px 0}.bar .lab{font-size:13px;margin-bottom:2px}.track{height:10px;background:#e6edf4}
+.stats{grid-template-columns:repeat(3,1fr)}.stat{padding-top:6px}.stat .n{font-size:18px}.stat .t{font-size:12px}
+table{font-size:12px;line-height:1.3}td,th{padding:2px 4px}tr.tot td{font-size:14px}tr.head td{padding-top:5px}
+.ad-band{order:1;break-inside:avoid}
+.ad{grid-template-columns:1.25fr 1fr;align-items:center;gap:6px 20px;padding:12px 14px;border:2px solid #0a2540;border-radius:14px}
+.ad h2{font-size:18px;text-wrap:wrap}.ad li::before{top:.05em;width:5px;height:10px}.ad-lede{font-size:12px;margin-bottom:6px}.ad ul{margin:6px 0 0;gap:3px}
+.ad-offer{padding:10px}.ad-pay{font-size:22px}.ad-pay span{font-size:14px}.ad-sum{margin-bottom:8px}
+.ad-url{font-size:14px;font-weight:700;margin:0;overflow-wrap:anywhere}.ad-fine{font-size:11px}
+.print-brand{order:2;text-align:center;font-size:11px;color:var(--mute);break-inside:avoid}
+.print-brand p{max-width:none;margin:0}.print-brand .brand{font-size:20px;font-weight:700;color:var(--ink)}
+}
