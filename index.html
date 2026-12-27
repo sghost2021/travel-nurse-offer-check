@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free calculator for LVNs, LPNs and RNs: see what a travel contract really leaves you after taxes, housing and food, compared with your local job.">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<title>Travel nurse offer check</title>
+<meta name="claude:search" content="A calculator that compares a travel nursing contract's weekly pay against a local hourly nursing job. Enter the offer, the taxable rate, stipends, housing and food costs, and it estimates weekly take-home after taxes and expenses, the gain over the contract, and the break-even weekly pay. Saved offers can be compared side by side. Deep blue page with bar comparisons, like a pay-package or travel-contract calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Travel nurse offer check</h1>
+    <p class="lede">Type in a travel contract and your local pay. It estimates what you'd actually keep each week after taxes, housing and food, and whether the trip is worth it.</p>
+
+    <div class="calc">
+      <form id="f" autocomplete="off">
+        <fieldset>
+          <legend>The travel offer</legend>
+          <div class="grid">
+            <label class="wide"><span>Job or location</span><input type="text" id="o_name" maxlength="80" value="California LVN"></label>
+            <label><span>Weekly pay, total ($)</span><input type="number" id="o_gross" value="2800" min="0" step="any" inputmode="decimal"></label>
+            <label><span>Hours per week</span><input type="number" id="o_hours" value="36" min="1" step="any" inputmode="decimal"></label>
+            <label><span>Contract length (weeks)</span><input type="number" id="o_weeks" value="13" min="1" step="any" inputmode="decimal"></label>
+            <label><span>Taxable hourly rate ($)</span><input type="number" id="o_taxrate" value="28" min="0" step="any" inputmode="decimal"></label>
+            <label><span>State income tax there (%)</span><input type="number" id="o_state" value="5" min="0" max="15" step="any" inputmode="decimal"></label>
+            <p class="hint">Ask the recruiter for the taxable hourly rate. The rest of the weekly pay is counted as tax-free housing and meal stipends. Rough state tax at this pay: Texas, Florida, Tennessee and Washington 0%, Arkansas and Louisiana about 3%, California and New York about 5%.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Costs while you're away</legend>
+          <div class="grid">
+            <label><span>Housing per month ($)</span><input type="number" id="c_housing" value="2200" min="0" step="any" inputmode="decimal"></label>
+            <label><span>Extra food and gas per week ($)</span><input type="number" id="c_food" value="100" min="0" step="any" inputmode="decimal"></label>
+            <label><span>Getting there and back ($)</span><input type="number" id="c_trip" value="600" min="0" step="any" inputmode="decimal"></label>
+            <label class="check"><input type="checkbox" id="c_taxhome" checked> I keep paying for my own home while I travel (tax home)</label>
+            <label id="homeWrap" hidden><span>Rent you stop paying at home, per month ($)</span><input type="number" id="c_home" value="900" min="0" step="any" inputmode="decimal"></label>
+            <p class="hint" id="thHint">Stipends are only tax-free if you keep a real home you pay for while you travel. Your home rent is the same in both cases, so it isn't counted here.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your local job</legend>
+          <div class="grid">
+            <label><span>Hourly pay ($)</span><input type="number" id="l_rate" value="27.5" min="0" step="any" inputmode="decimal"></label>
+            <label><span>Hours per week</span><input type="number" id="l_hours" value="36" min="1" step="any" inputmode="decimal"></label>
+            <label><span>State income tax (%)</span><input type="number" id="l_state" value="0" min="0" max="15" step="any" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <button type="submit" class="main" id="save">Save this offer</button>
+          <button type="button" id="ex1">Example: $1,500 in Arkansas</button>
+          <button type="button" id="ex2">Example: $2,800 in California</button>
+        </div>
+      </form>
+
+      <section class="result" aria-label="Result">
+        <div class="verdict" id="verdict" role="status"></div>
+        <div class="big" id="diff"></div>
+        <div class="sub" id="diffSub"></div>
+        <p class="warn" id="warn" hidden></p>
+        <div class="bars" id="bars"></div>
+        <div class="stats" id="stats"></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<section class="band alt">
+  <div class="wrap two">
+    <div>
+      <h2>Where the money goes each week</h2>
+      <div class="scroll"><table id="breakdown"></table></div>
+    </div>
+    <div>
+      <h2>Saved offers</h2>
+      <div class="saved" id="saved"></div>
+      <p class="note">What you type and save stays in this browser and is never sent anywhere. Each one is re-checked against your current local pay.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Ask the recruiter before you sign</h2>
+    <ul class="ask">
+      <li>What is the taxable hourly rate, and how much are the housing and meal stipends?</li>
+      <li>Do you hire new graduate LVNs/LPNs, or do I need one to two years of experience?</li>
+      <li>Do I need a license in that state? California does not accept the compact license, so you need a California LVN license first.</li>
+      <li>Are my hours guaranteed? What happens if shifts are cancelled or the contract ends early?</li>
+      <li>Is there a travel reimbursement or a completion bonus? Is health insurance included from day one?</li>
+      <li>What's the overtime rate, and are extra shifts likely?</li>
+    </ul>
+    <p class="note">Estimates only, for a single filer. Federal tax uses 2026 brackets with the standard deduction, plus 7.65% Social Security and Medicare. State tax is a flat rate you enter. Local hours over 40 a week are paid at time and a half. A tax professional can confirm your tax home situation.</p>
+  </div>
+</section>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
