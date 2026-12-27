@@ -72,7 +72,6 @@ footer a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .ad ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;font-weight:600}
 .ad li{padding-left:28px;position:relative}
 .ad li::before{content:"";position:absolute;left:4px;top:.3em;width:7px;height:13px;border:solid #c81e54;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.ad-by{font-weight:700;margin:0}
 .ad-offer{background:#ffe3eb;border-radius:16px;padding:clamp(18px,2.5vw,28px);text-align:center}
 .ad-pay{font-weight:700;font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin-bottom:8px}
 .ad-pay span{display:block;font-size:18px;font-weight:600;margin-top:4px}
